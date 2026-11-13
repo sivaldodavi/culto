@@ -25,7 +25,7 @@ go build -o ~/.local/bin/culto-tui ./cmd/culto
 
 ## Dados
 
-Por padrão, são usados os arquivos existentes em `~/Dufs/Igreja/Projeção`:
+Por padrão, são usados os arquivos existentes em `data/`:
 
 ```text
 biblia.json

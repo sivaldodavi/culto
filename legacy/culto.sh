@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CULTO="$HOME/Dufs/Igreja/Projeção"
+CULTO="$(dirname "$0")/../data"
 
 # ==============================================================================
 # Configuração
