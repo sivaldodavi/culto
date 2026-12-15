@@ -1,0 +1,9 @@
+# Go
+*.exe
+*.test
+*.out
+
+# sent build artifacts
+sent/sent
+sent/*.o
+sent/config.h

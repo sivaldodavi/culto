@@ -5,12 +5,36 @@ TUI em Go para organizar a liturgia, consultar a Bíblia e projetar slides usand
 ## Requisitos
 
 - Go 1.23 ou posterior
-- `sent` para projetar
+- `sent` para projetar (fonte incluída em `sent/`; compilado pelo `make build-sent`)
+- Bibliotecas de sistema para compilar `sent`: `libx11-dev`, `libxft-dev`, `libfontconfig1-dev`, `libfreetype6-dev` (instale com `make deps-system`)
 - `xdotool` para atualizar uma janela `sent` já aberta
 - `pgrep` para evitar iniciar uma segunda instância quando `sent` já estiver aberto
 - `xdg-open` para abrir a imagem PIX
 
-## Executar
+## Compilar e executar
+
+Instale as dependências de sistema e baixe os módulos Go:
+
+```sh
+make deps-system
+make deps
+```
+
+Compile o `sent` embutido e a TUI:
+
+```sh
+make all
+```
+
+Ou passo a passo:
+
+```sh
+make build-sent      # compila sent/sent
+make install-sent    # instala sent em ~/.local/bin
+make build           # compila a TUI em ~/.local/bin/culto-tui
+```
+
+Executar em desenvolvimento:
 
 ```sh
 cd ~/.local/dev/culto
@@ -62,5 +86,7 @@ A TUI não encerra processos `sent`. Ao abrir uma nova apresentação em uma ses
 ## Testes
 
 ```sh
+make test
+# equivalente a:
 go test ./...
 ```
